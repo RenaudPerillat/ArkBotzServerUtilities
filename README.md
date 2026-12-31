@@ -1,115 +1,99 @@
 # ArkBotzServerUtilities
 
-Ark mod providing tools for the roleplay, the storyline and the management of the Ark Botz Server.
+ARK: Survival Ascended mod providing tools for the roleplay, the storyline and the management of the Ark Botz server.
 
 ## About this project
 
-This project is intended to provide the sources of the ArkBotzServerUtilities mod used on Ark: Survival Ascended game.
-The sources shall be used with ASA devkit, the version currently developped on is 92.35.286.826107.
+This project contains the sources of the ArkBotzServerUtilities mod. They are used with the ASA DevKit. The version used for development is 92.35.286.826107.
 
-The baked mod is available on Curse Forge, [here](https://www.curseforge.com/ark-survival-ascended/mods/ark-botz-server-utilities).
+The cooked mod is available on [CurseForge](https://www.curseforge.com/ark-survival-ascended/mods/ark-botz-server-utilities).
+
+The in-game interface is in French.
 
 ## Contents
 
-In this project, you will find:
+| Folder (`Content/`) | Purpose |
+|---|---|
+| `TabletTool` | The three tablets: items, animations, interface and saved data |
+| `Quest` | Quest system: quest list, player progress, rewards |
+| `MaxWaypointUpdate` | Changes the maximum number of waypoints |
+| `GlyphTransformationPatch` | Limits the Glyph Transformation buff to admins |
+| `Utilities` | Shared Blueprint functions (admin commands, ini reader) and save game base classes |
 
-- Utilities: Blueprint utility functions, such as logger, ini parameter reader, custom command management, diagnostic widget.
-- MaxWayPointUpdate: Allow to modify the maximum number of waypoint that can be used.
-- TabletTool: Item providing quest system to players, administrative tools to game masters, lore item.
+## Tablets
 
-## Documentations
+### Player tablet (Tek Pad)
 
-### Logger
+Given to each player at spawn. **CAREFUL: the item can be dropped from the inventory.**
 
-It is possible to attached a logger component for diagnostics.
-The logger can be configured using commands only.
+| Tab | Use |
+|---|---|
+| Accueil | Server news written by the admins |
+| Carte | Map centered on the player, with filters for pings, waypoints, dinos, players, deaths and missions |
+| Quêtes | Available, active and completed quests |
+| Notes | Personal notes |
 
-#### Command
+### Admin tablet (Tek Command Pad)
 
-```
-AdminCheat ScriptCommand ArkBotz <DedicatedSection> SetLogEnabled True
-AdminCheat ScriptCommand ArkBotz <DedicatedSection> SetLogLevel Info
-```
+Reserved for admins.
 
-### Diagnostic widget
+| Tab | Use |
+|---|---|
+| Accueil | Edit the server news |
+| Carte | See the players, join them (Rejoindre) or bring them (Rapatrier) |
+| Quêtes | Create, edit and delete quests, and follow or validate the quests of each player |
+| Lore | Create lore tablets, then give the selected one to yourself or to all players |
+| Tablettes | See the tablets and notes of each player, give an admin tablet, give or remove admin rights |
 
-Widget that is attached to admin players through a primal buff that allow to diagnose state of variables when required.
+Quests can ask players to kill, tame, collect, craft or build. They can be repeatable, need a minimum level and give items as rewards.
 
-### MaxWayPointUpdate
+### Lore tablet (Tek Archive Pad)
 
-Buff attached to players.
-Can be configured using commands only.
-Has a logger component attached.
+Shows one text of the storyline, in one of six layouts. Each lore has an ID, a title, a content and an optional picture:
 
-#### Command
+- **Picture**: loaded from the web address (http or https) typed in the lore editor, with a size from 25 to 150 %. The mod logo is shown when there is no address.
+- **Registry**: a lore tablet found in a chest or storage box is added to the player's list in the Tablettes tab. It stays listed after the player stores it or gives it away.
+- **Give to all players**: offline players receive the tablet at their next spawn. Players who already have this lore in their list are skipped.
 
-```
-AdminCheat ScriptCommand ArkBotz MaxWaypointUpdate SetLogEnabled True
-AdminCheat ScriptCommand ArkBotz MaxWaypointUpdate SetLogLevel Info
-AdminCheat ScriptCommand ArkBotz MaxWaypointUpdate SetMaxWaypoints 20
-```
+### Colored text
 
-### TabletTool
-
-Primal Item, singleton to manage item for each player (give at spawn, remove at death).
-**CAREFUL: Item can be dropped from the inventory.**
-
-Can be configured using using commands only.
-Has a logger component attached.
-
-#### Command
-
-```
-AdminCheat ScriptCommand ArkBotz TabletTool SetLogEnabled True
-AdminCheat ScriptCommand ArkBotz TabletTool SetLogLevel Info
-
-AdminCheat ScriptCommand ArkBotz TabletTool ClearSavedPlayerTablet
-AdminCheat ScriptCommand ArkBotz TabletTool ChangeTablet <ID> <Tablet>
-AdminCheat ScriptCommand ArkBotz TabletTool RemoveTablet <ID>
-```
-
-### All Commands
+The server news, quest descriptions, notes and lore contents accept ARK's color markup. The values are red, green, blue and opacity, from 0 to 1:
 
 ```
-# Saved Logs
-AdminCheat ScriptCommand ArkBotz SavedLogs SetLogEnabled True
-AdminCheat ScriptCommand ArkBotz SavedLogs SetLogLevel Info
-AdminCheat ScriptCommand ArkBotz SavedLogs ClearSavedLogs
+<RichColor Color="1, 0, 0, 1">red text</>
+```
 
-# Max Waypoint Update
-AdminCheat ScriptCommand ArkBotz MaxWaypointUpdate SetLogEnabled True
-AdminCheat ScriptCommand ArkBotz MaxWaypointUpdate SetLogLevel Info
-AdminCheat ScriptCommand ArkBotz MaxWaypointUpdate SetMaxWaypoints 20
+The markup counts in the text length. The limit is 4096 characters for news, notes and lore contents, and 80 for lore titles.
 
-# Quest Spawner
-AdminCheat ScriptCommand ArkBotz QuestSpawner SetLogEnabled True
-AdminCheat ScriptCommand ArkBotz QuestSpawner SetLogLevel Info
+## Patches
 
-# Quest Tracker
-AdminCheat ScriptCommand ArkBotz QuestTracker SetLogEnabled True
-AdminCheat ScriptCommand ArkBotz QuestTracker SetLogLevel Info
+- **MaxWaypointUpdate**: changes the maximum number of waypoints with an admin command. The value is saved.
+- **GlyphTransformationPatch**: disables the Glyph Transformation buff for players who are not admins.
 
-# Tablet Spawner
-AdminCheat ScriptCommand ArkBotz TabletSpawner SetLogEnabled True
-AdminCheat ScriptCommand ArkBotz TabletSpawner SetLogLevel Info
-AdminCheat ScriptCommand ArkBotz TabletSpawner ClearSavedPlayerTablet
-AdminCheat ScriptCommand ArkBotz TabletSpawner GiveAdminTablet <player-id>
-AdminCheat ScriptCommand ArkBotz TabletSpawner GiveLoreTablet <player-id> <lore-id>
-AdminCheat ScriptCommand ArkBotz TabletSpawner GivePlayerTablet <player-id>
-AdminCheat ScriptCommand ArkBotz TabletSpawner RemovePlayer <player-id>
+## Admin commands
+
+All commands start with `AdminCheat ScriptCommand ArkBotz`.
+
+```
+# Waypoints
+AdminCheat ScriptCommand ArkBotz MaxWaypointUpdate SetMaxWaypoint 20
+
+# Tablets
+AdminCheat ScriptCommand ArkBotz TabletSpawner GiveMePlayerTablet
 AdminCheat ScriptCommand ArkBotz TabletSpawner GiveMeAdminTablet
 AdminCheat ScriptCommand ArkBotz TabletSpawner GiveMeLoreTablet <lore-id>
-AdminCheat ScriptCommand ArkBotz TabletSpawner GiveMePlayerTablet
+AdminCheat ScriptCommand ArkBotz TabletSpawner GivePlayerTablet <player-id>
+AdminCheat ScriptCommand ArkBotz TabletSpawner GiveAdminTablet <player-id>
+AdminCheat ScriptCommand ArkBotz TabletSpawner GiveLoreTablet <player-id> <lore-id>
+AdminCheat ScriptCommand ArkBotz TabletSpawner GiveAllLoreTablet <lore-id>
+AdminCheat ScriptCommand ArkBotz TabletSpawner RemoveAllLoreTablet <lore-id>
+AdminCheat ScriptCommand ArkBotz TabletSpawner RemovePlayer <player-id>
+AdminCheat ScriptCommand ArkBotz TabletSpawner ClearSavedPlayerTablet
 
-# Player Data
-AdminCheat ScriptCommand ArkBotz PlayerTabletSaves SetLogEnabled True
-AdminCheat ScriptCommand ArkBotz PlayerTabletSaves SetLogLevel Info
-AdminCheat ScriptCommand ArkBotz PlayerTabletSaves ClearAllPlayersData
-AdminCheat ScriptCommand ArkBotz PlayerTabletSaves RemovePlayerData <player-id>
+# Player data
 AdminCheat ScriptCommand ArkBotz PlayerTabletSaves ClearPlayerNotes <player-id>
+AdminCheat ScriptCommand ArkBotz PlayerTabletSaves RemovePlayerData <player-id>
+AdminCheat ScriptCommand ArkBotz PlayerTabletSaves ClearAllPlayersData
 ```
 
-
-Saved Logs Logger
-Quest Spawner Logger
-Quest Tracker Logger
+`ClearSavedPlayerTablet`, `RemovePlayerData` and `ClearAllPlayersData` erase saved data.
