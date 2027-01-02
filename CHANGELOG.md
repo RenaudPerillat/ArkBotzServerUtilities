@@ -1,5 +1,18 @@
 # Changelog
 
+## Build 27
+
+Changes since build 26.
+
+### Changed
+
+- Player positions refresh faster on the maps.
+- The map on the admin tablet no longer has the fog of war.
+
+### Fixed
+
+- The Glyph Transformation buff is now really limited to admins.
+
 ## Build 26
 
 Changes since build 25 (2026-12-21).
